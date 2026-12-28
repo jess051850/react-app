@@ -1,137 +1,139 @@
-:root {
-  color-scheme: light dark;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
-  line-height: 1.6;
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --badge-bg: #dbeafe;
-  --badge-text: #1e40af;
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #9B2F00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #C2410C;
+  --color-light-on-primary-container: #FFECE7;
+  --color-light-secondary: #006D30;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #92F5A4;
+  --color-light-on-secondary-container: #007233;
+  --color-light-tertiary: #0051AF;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #0069DE;
+  --color-light-on-tertiary-container: #ECF0FF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF9F6;
+  --color-light-on-background: #1A1C1A;
+  --color-light-surface: #FAF9F6;
+  --color-light-surface-dim: #DBDAD7;
+  --color-light-surface-bright: #FAF9F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F3F0;
+  --color-light-surface-container: #EFEEEB;
+  --color-light-surface-container-high: #E9E8E5;
+  --color-light-surface-container-highest: #E3E2DF;
+  --color-light-on-surface: #1A1C1A;
+  --color-light-surface-variant: #FFDBD0;
+  --color-light-on-surface-variant: #59413A;
+  --color-light-outline: #8D7168;
+  --color-light-outline-variant: #E1BFB5;
+  --color-light-inverse-surface: #2F312F;
+  --color-light-inverse-on-surface: #F2F1EE;
+  --color-light-inverse-primary: #FFB59D;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+  --font-headline: "Noto Sans TC", "Plus Jakarta Sans", sans-serif;
+  --font-title: "Noto Sans TC", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Noto Sans TC", sans-serif;
+  --font-label: "Noto Sans TC", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --border: #334155;
-    --text: #f8fafc;
-    --muted: #cbd5e1;
-    --accent: #3b82f6;
-    --accent-hover: #60a5fa;
-    --badge-bg: #1e3a8a;
-    --badge-text: #dbeafe;
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #1A1C1A;
+    font-family: "Noto Sans TC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1A1C1A;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="radio"],
+  [role="tab"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
-* {
-  box-sizing: border-box;
+.safe-bottom-nav {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--text);
+.safe-bottom-dock {
+  padding-bottom: calc(0.875rem + env(safe-area-inset-bottom));
 }
 
-.page {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 2rem 1rem;
+.safe-bottom-sheet {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
-.card {
-  width: min(100%, 640px);
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 2.25rem;
-  box-shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  background-color: var(--badge-bg);
-  color: var(--badge-text);
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-h1 {
-  margin: 1rem 0 0.5rem;
-  font-size: 2rem;
-  line-height: 1.25;
+@keyframes toastPop {
+  from {
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
 }
 
-.subtitle {
-  margin: 0 0 1.5rem;
-  color: var(--muted);
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
 }
 
-.counter-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out forwards;
 }
 
-button {
-  appearance: none;
-  border: none;
-  border-radius: 10px;
-  padding: 0.65rem 1.2rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+.animate-toast {
+  animation: toastPop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.primary-button {
-  background-color: var(--accent);
-  color: #ffffff;
-}
-
-.primary-button:hover {
-  background-color: var(--accent-hover);
-}
-
-.secondary-button {
-  background-color: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.secondary-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.checklist {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.checklist li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-
-.checklist span {
-  font-size: 0.875rem;
-  color: var(--muted);
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-toast {
+    animation: none;
+  }
 }
